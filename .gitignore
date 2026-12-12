@@ -1,0 +1,29 @@
+# Challenge dataset (read-only local inputs)
+dataset/
+
+# Development transcript & submission archives
+log.txt
+agent-trace/
+agent-trace.zip
+chat_transcript.zip
+code.zip
+output.csv
+submission-stage/
+
+# Secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Python environments & caches
+.venv/
+code/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Runtime traces & caches
+code/traces/
+code/cache/
