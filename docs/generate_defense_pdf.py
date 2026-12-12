@@ -64,6 +64,7 @@ def _md_inline(text: str) -> str:
     escaped = _xml(text)
     escaped = re.sub(r"`([^`]+)`", r"<font name='Courier' size='8.5'>\1</font>", escaped)
     escaped = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", escaped)
+    escaped = escaped.replace("\n", "<br/>")
     return escaped
 
 
@@ -782,14 +783,50 @@ def build_pdf(
     story.append(Spacer(1, 6))
     story.append(
         _callout(
-            "Core Architectural Thesis (30-Second Elevator Pitch)",
-            "Instead of an unconstrained multi-turn LLM loop that burns free-tier RPD and invites arithmetic or post-cutoff hallucinations, "
-            "we built a **zero-leakage read-only ground-truth engine (`data_tools.py`) + deduplicated Gemini VLM creative cache (`creative_analyzer.py`) "
-            "+ 1-call-per-case Gemini Interactions reasoning (`agent.py`) + deterministic invariant verifier with targeted self-repair (`verifier.py`)**. "
-            "Every quantitative constraint is verified deterministically before checkpointing, while Gemini handles complex cross-table synthesis, "
-            "natural-language question constraints, A/B confounding analysis, and multimodal creative recommendations.",
+                "Core Architectural Thesis (30-Second Elevator Pitch)",
+                "Instead of an unconstrained multi-turn LLM loop that burns free-tier RPD and invites arithmetic or post-cutoff hallucinations, "
+                "we built a **zero-leakage read-only ground-truth engine (`data_tools.py`) + deduplicated Gemini VLM creative cache (`creative_analyzer.py`) "
+                "+ 1-call-per-case Gemini Interactions reasoning (`agent.py`) + deterministic invariant verifier with targeted self-repair (`verifier.py`)**. "
+                "Every quantitative constraint is verified deterministically before checkpointing, while Gemini handles complex cross-table synthesis, "
+                "natural-language question constraints, A/B confounding analysis, and multimodal creative recommendations.",
+                styles,
+                tone="info",
+            )
+        )
+    story.append(Spacer(1, 6))
+    story.append(Paragraph("1.1 Numbers to Memorize at a Glance &amp; Verbatim Opening Pitch", styles["H2"]))
+    cheat_rows = [
+        ["Scope & Dataset", "30 campaigns (40 brands) · 500 scored requests · 37 sample cases · 8 read-only SQLite DBs · 221 ads · 88 media files"],
+        ["VLM Creative Cache", "213 media ads -> 80 unique media_signature groups (3 smoke + 77 media_preanalysis_full; 177,664 tokens; $0.00)"],
+        ["Final Audit Score", "500 / 500 PASS (100.00%) · 0 WARN · 0 FAIL · Evidence 500/500 · Reasoning 500/500 · Decision 500/500 · 44/44 pytest"],
+        ["Final Token & Cost", "681 calls (511 inference + 170 repair, 1.36/req) · 8,409,900 tokens (1,199,204 cached) · $0.00 Free Tier"],
+        ["Live Model Mix", "gemini-3.1-flash-lite (415) · gemini-3.5-flash-lite (265) · gemini-3.6-flash (1) · auto-429 fallback at case_457"],
+        ["Hardening Jump", "Sample v1 (62.2% exact) -> v2 (89.2% exact, 37/37 Decision PASS) -> Scored 489/500 -> tightened verifier -> 500/500 PASS"],
+    ]
+    story.append(
+        _styled_table(
+            ["Memorize This", "Exact Verified Fact to Cite Out Loud"],
+            cheat_rows,
+            [1.65 * inch, 5.45 * inch],
             styles,
-            tone="info",
+        )
+    )
+    story.append(Spacer(1, 5))
+    story.append(
+        _callout(
+            "2-Minute Verbatim Spoken Walkthrough Script (Rehearse Aloud)",
+            "\"For 'Are the Campaigns Working?', I built a neuro-symbolic campaign planning agent and independent evaluator across 30 campaigns, "
+            "8 SQLite databases, and 88 creative files under a strict $0.00 Gemini AI Studio Free-Tier constraint. First, `data_tools.py` opens all "
+            "8 databases read-only and enforces `<= as_of` cutoffs across snapshots, effective-dated spend caps, exact `Fraction` boundary math, and "
+            "A/B arm pooling without coercing pending values to zero. Second, instead of burning 500x video tokens, `creative_analyzer.py` deduplicates "
+            "the 213 media-bearing ads into 80 unique `media_signature` groups and caches structured VLM insights once (`media_insights.json`), leaving "
+            "all 500 inference calls at zero extra VLM tokens. Third, `agent.py` runs a 1-call-per-case `interactions.create` fast path with strict JSON "
+            "schema output, backed by `QuotaLimiter` sliding-window pacing, atomic checkpoints, and automatic `429` model fallback. Finally, `verifier.py` "
+            "validates every plan deterministically before checkpointing and triggers Gemini self-repair on violations. An independent post-hoc evaluator "
+            "initially flagged 11 advisory warnings (`489/500 PASS`); after hardening `verifier.py` and re-running only those 11 checkpoints via Gemini "
+            "API (never hand-patching `output.csv`), we achieved **500/500 PASS (100%)** across Evidence, Reasoning, and Decision in 681 calls at **$0.00**.\"",
+            styles,
+            tone="ok",
         )
     )
 
@@ -949,9 +986,11 @@ def build_pdf(
     )
     story.append(
         _bullet(
-            "**VLM Model Choice & Persistent Cache**: Pre-analysis runs once via `gemini-3.8-flash` (with `gemini-3.5-flash-lite` available for "
-            "fast fallback) and persists atomically to `code/cache/media_insights.json` keyed by `by_ad_id`, `by_signature`, and `by_media_signature`. "
-            "All 500 inference calls reuse this cache at **0 extra VLM tokens**.",
+            "**VLM Model Choice & Persistent Cache (`80 = 77 + 3` Attribution)**: Pre-analysis ran using `gemini-3.5-flash-lite` (166 cached ads) and "
+            "`gemini-3.8-flash` (47 cached ads), persisting atomically to `code/cache/media_insights.json` keyed by `by_ad_id`, `by_signature`, and "
+            "`by_media_signature`. Across the **80 unique `media_signature` groups**, `3` groups were cached during initial smoke checks (`media_smoke_1`: 1, "
+            "`media_lite_test`: 2) and the remaining **`77` distinct assets** ran in `media_preanalysis_full` (`57` on `gemini-3.5-flash-lite`, `20` on "
+            "`gemini-3.8-flash`; `177,664` tokens, `$0.00`). All 500 inference calls reuse this cache at **0 extra VLM tokens**.",
             styles,
         )
     )
@@ -992,10 +1031,12 @@ def build_pdf(
     )
     story.append(
         _bullet(
-            "**Model Fallback Chain & Atomic Checkpointing**: `agent.py` cascades `gemini-4-hydrogen` (10 RPM / 250K TPM / 250 RPD) -> "
-            "`gemini-3.8-flash` (15 RPM / 250K TPM / 500 RPD) -> `gemini-3.5-flash-lite` (30 RPM / 500K TPM / 1,000 RPD) on persistent quota "
-            "exhaustion, while `main.py` checkpoints every `verifier_ok == True` plan atomically (`os.replace`) per `case_id` so interrupted runs "
-            "resume with zero duplicate API spend.",
+            "**Model Fallback Chain, Live `429` Cascade & Atomic Checkpointing**: `config.py` defines default tiers (`gemini-4-hydrogen` -> "
+            "`gemini-3.8-flash` -> `gemini-3.5-flash-lite`), overridable via CLI `--model` / `--fallback-model`. For the submitted `scored_final_v1` "
+            "500-case run, we executed the high-throughput free-tier Flash chain **`gemini-3.1-flash-lite`** (`415` calls), **`gemini-3.5-flash-lite`** "
+            "(`265` calls), and **`gemini-3.6-flash`** (`1` call) — `681` calls (`1.36`/req), `8,409,900` total tokens (`1,199,204` cached), `$0.00`. "
+            "During the 11-case hardening re-run, `gemini-3.5-flash-lite` hit its 500 RPD cap at `case_457` and `agent.py` automatically cascaded to "
+            "`gemini-3.1-flash-lite` with zero manual intervention, while atomic per-`case_id` JSON checkpoints (`os.replace`) preserved all prior work.",
             styles,
         )
     )
@@ -1131,12 +1172,12 @@ def build_pdf(
             "100% comparison presence & feasibility parity; 97.3% `meets_limit` & scope match.",
         ],
         [
-            "Final Hardening (`high` + Sunk-Spend Fix)",
-            "100% Compliance Target",
-            "Resolved sunk-spend cap rule",
-            "Explicit `effective_max_spend_usd`",
-            "`stage=='outcome'` + `partial_window` fix",
-            "Eliminated under-allocation on capped placements & `'incomplete port'` false positives.",
+            "Final Hardening (Tightened Verifier)",
+            "500 / 500 PASS (Scored)",
+            "37/37 Decision PASS (Sample)",
+            "44 / 44 pytest passing",
+            "0 WARN / 0 FAIL",
+            "Eliminated under-allocation, `'incomplete port'` false positives, and 11 scored `WARN`s via live self-repair.",
         ],
     ]
     story.append(
@@ -1145,6 +1186,24 @@ def build_pdf(
             prog_rows,
             [1.35 * inch, 1.05 * inch, 1.0 * inch, 0.95 * inch, 1.0 * inch, 1.75 * inch],
             styles,
+        )
+    )
+    story.append(Spacer(1, 6))
+
+    story.append(Paragraph("5.3 Live 500-Case Hardening Iteration (`489/500` -> `500/500 PASS`)", styles["H2"]))
+    story.append(
+        Paragraph(
+            _md_inline(
+                "Our first full 500-case live run (`scored_final_v1`) passed **500/500 Decision checks** and **0 FAIL**, with **489/500 Overall PASS** "
+                "and **11 advisory `WARN` cases**: (1) **8 cases** (`case_355`, `case_409`, `case_454`, `case_457`, `case_479`, `case_486`, `case_536`, "
+                "`case_579`) emitted `ad_id`s in `comparisons_json[0].arms` instead of exact recorded arm IDs (`arm_01`, `arm_02`); (2) **2 cases** "
+                "(`case_545`, `case_609`) had `primary.status` discrepancies (`unavailable`/`confirmed` vs `pending`); and (3) **1 case** (`case_429`) "
+                "correctly left `allocations_json: []` due to failing the `>= 94%` safety check, but left `evidence_refs_json: []`. Rather than manually "
+                "patching `output.csv` (forbidden by `SUBMISSION.md`), we promoted all 3 rules into hard `verifier.py` errors, added regression tests in "
+                "`test_agent_verifier.py` (**44/44 pytest pass**), deleted **only those 11 checkpoints**, and re-ran them live through Gemini (`3` self-repairs, "
+                "including automatic `429` fallback at `case_457`) to reach **500/500 PASS (100.00%, 0 WARN, 0 FAIL)**."
+            ),
+            styles["Body"],
         )
     )
     story.append(Spacer(1, 6))
@@ -1303,7 +1362,7 @@ def build_pdf(
     )
     story.append(Spacer(1, 8))
 
-    story.append(Paragraph("7.2 Anticipated Technical Questions &amp; Model Answers (16 Q&amp;As)", styles["H2"]))
+    story.append(Paragraph("7.2 Anticipated Technical Questions &amp; Model Answers (22 Q&amp;As)", styles["H2"]))
 
     qas = [
         (
@@ -1367,8 +1426,9 @@ def build_pdf(
         (
             "How does your multimodal pipeline avoid burning 500x video tokens and handle carousel ads?",
             "First, `parse_media_paths()` splits `\\n`-delimited carousel paths (6 ads) so all 88 files resolve 100%. Second, `creative_analyzer.py` groups the 213 media-bearing ads by "
-            "`media_signature` into **80 unique media groups** (skipping 8 text-only ads), inspecting each asset **once** with `gemini-3.8-flash` and caching to `media_insights.json`. "
-            "`.jpg` images/carousels use inline base64 parts; `.mp4` videos (`6.02s`–`53.94s`, max `3.69 MB`) use `client.files.upload`, poll for `ACTIVE`, extract timestamped scenes, and delete in `finally:`.",
+            "`media_signature` into **80 unique media groups** (skipping 8 text-only ads), inspecting each asset **once** via `gemini-3.5-flash-lite` (57 full + 3 smoke) and "
+            "`gemini-3.8-flash` (20) and caching to `media_insights.json`. `.jpg` images/carousels use inline base64 parts; `.mp4` videos (`6.02s`–`53.94s`, max `3.69 MB`) "
+            "use `client.files.upload`, poll for `ACTIVE`, extract timestamped scenes, and delete in `finally:`.",
         ),
         (
             "How do you align VLM video analysis with `video_segment_metrics.sqlite`?",
@@ -1406,10 +1466,170 @@ def build_pdf(
             "380 verified checkpoints in milliseconds with zero API calls and resumes strictly from case 381. Moreover, because Google AI Studio free-tier RPD resets at `08:00 UTC` (midnight Pacific), "
             "the fallback model chain and checkpointing let us span quota windows seamlessly before the `12:30 UTC` deadline.",
         ),
+        (
+            "Why does `media_insights.json` cover 80 unique media groups while `usage_report.md` lists 77 calls under `media_preanalysis_full`?",
+            "We verified this forensically across both files: `media_insights.json` caches all **213** media-bearing ads across **80** unique `media_signature` groups "
+            "(leaving out the 8 text-only ads). Three groups were already cached from earlier smoke tests (`media_smoke_1`: 1 call for `ad_01`; `media_lite_test`: 2 calls for "
+            "`ad_108`, `ad_109`), so `media_preanalysis_full` only needed to call the Gemini VLM for the **77** remaining uncached groups (57 on `gemini-3.5-flash-lite` + 20 on `gemini-3.8-flash`).",
+        ),
+        (
+            "Why did your final 500-case `scored_final_v1` run execute on `gemini-3.1-flash-lite` and `gemini-3.5-flash-lite` instead of `gemini-4-hydrogen`?",
+            "Under the $0.00 Free-Tier constraint and the `2026-12-13T12:30:00Z` deadline, `gemini-4-hydrogen` is capped at ~250 RPD and exhibited ~403s latency at high thinking, "
+            "whereas the Flash-Lite chain delivers 500–1,000 RPD and ~3–13s latency while still supporting structured `interactions.create` JSON schemas and medium reasoning. "
+            "Because `verifier.py` enforces every quantitative invariant deterministically and triggers self-repair (`170` repairs across `500` cases), the lighter models matched "
+            "strict correctness (`500/500 PASS`) at 15–25x higher throughput. In fact, when `gemini-3.5-flash-lite` hit its 500 RPD cap at `case_457`, `agent.py` fell back to `gemini-3.1-flash-lite` automatically.",
+        ),
+        (
+            "Tell me about a real failure you discovered during the 500-case run and how you fixed it without violating submission rules.",
+            "Our initial 500-case run achieved `489/500 PASS` and `500/500 Decision PASS`, but our post-hoc evaluator flagged 11 advisory `WARN`s: 8 A/B `comparisons_json` entries using "
+            "`ad_id`s instead of recorded `arm_01`/`arm_02` IDs, 2 `primary.status` mismatches (`case_545`, `case_609`), and 1 empty `evidence_refs_json` (`case_429`, which rightly withheld `$140` on a `>= 94%` "
+            "safety check). Because `SUBMISSION.md` forbids hand-patching `output.csv`, we promoted those 3 checks into hard `verifier.py` errors, added regression tests, deleted only those 11 checkpoints, "
+            "and re-ran them live through Gemini (3 self-repairs) to reach **500/500 PASS (0 WARN, 0 FAIL)**.",
+        ),
+        (
+            "How did you use AI coding assistants while building this solution, and how did you verify their work?",
+            "I drove the architecture, temporal-cutoff invariants, quota budget, and adversarial review while using Antigravity multi-agent workflows to accelerate module implementation, "
+            "test scaffolding, and PDF generation. Crucially, I never trusted AI output blindly: deterministic `pytest` suites (44 tests), adversarial probes across all 537 requests, and forensic audits "
+            "caught real bugs—including the `'incomplete port'` status bug, sunk-spend cap confusion, a `NameError` in `creative_analyzer.py`'s cache-reuse print path, and a `code/README.md` vs `usage_report.md` model-list discrepancy.",
+        ),
+        (
+            "If you pitch the business ROI of this agent to a marketing agency CTO, what are the concrete numbers?",
+            "Manually auditing one request across 8 SQLite tables, `as_of` snapshots, spend caps, A/B arms, and creative media takes 15–30 minutes—so 500 requests represent **125–250 analyst-hours**. "
+            "Our pipeline solves all 500 in minutes with **0% business guardrail violations (`500/500 Decision PASS`)**, **zero post-cutoff data leakage**, and **$0.00 API spend** via VLM deduplication "
+            "(77/80 cached groups, `1,199,204` cached tokens, `1.36` calls/request).",
+        ),
+        (
+            "If you moved this system to paid production next week for 50,000 requests/day, what 3 upgrades would you ship first?",
+            "(1) Replace file-based `media_insights.json` and per-case JSON checkpoints with Postgres + content-addressed object storage; (2) enable Gemini context caching on `SYSTEM_INSTRUCTION` and shared campaign briefs "
+            "to cut input TPM by ~40–60%; and (3) add a deterministic greedy-ranking tie-breaker check and calibration monitor in `verifier.py` alongside asynchronous queue workers.",
+        ),
     ]
 
     for idx, (q_txt, a_txt) in enumerate(qas, start=1):
         story.append(_qa_card(idx, q_txt, a_txt, styles))
+
+    # -----------------------------------------------------------------------
+    # SECTION 8: How I Used AI While Building This Solution & Engineering Ownership
+    # -----------------------------------------------------------------------
+    story.append(PageBreak())
+    story.extend(_section_header("8", "How I Used AI While Building This Solution & Engineering Ownership", styles))
+    story.append(
+        Paragraph(
+            _md_inline(
+                "HackerRank's AI Interview explicitly asks **how you used AI while building your solution** and tests whether you truly own every "
+                "architectural decision and bug fix. Use this section to show disciplined AI-assisted engineering rather than passive code generation."
+            ),
+            styles["Body"],
+        )
+    )
+    ai_own_rows = [
+        [
+            "Architecture & FinOps Design",
+            "Chose neuro-symbolic 1-call-per-case fast path + VLM media deduplication + deterministic verifier instead of an expensive multi-turn loop.",
+            "Scaffolded modular Python files (`code/src/*.py`), Pydantic schemas, and CLI wrappers under strict `AGENTS.md` / `SUBMISSION.md` contracts.",
+        ],
+        [
+            "Temporal & Financial Invariants",
+            "Defined `<= as_of` cutoff rules, sunk-spend vs `effective_max_spend_usd`, `Fraction` exact math, and `None -> 0` non-coercion rules.",
+            "Generated SQLite query helpers and unit tests; iterated on edge cases exposed by `test_challenger_probes.py` across all 537 requests.",
+        ],
+        [
+            "Quality Gates & Forensic Audits",
+            "Enforced zero hand-patching of `output.csv`, inspected all 11 `WARN` cases, and audited `code/README.md` vs `usage_report.md` & `media_insights.json`.",
+            "Ran 44 automated `pytest` checks, independent `evaluation/main.py` audits, and forensic ledger scripts to verify every number.",
+        ],
+    ]
+    story.append(
+        _styled_table(
+            ["Engineering Area", "My Architectural Ownership (Human Decisions)", "AI-Assisted Acceleration & Verification"],
+            ai_own_rows,
+            [1.45 * inch, 2.85 * inch, 2.80 * inch],
+            styles,
+        )
+    )
+    story.append(Spacer(1, 6))
+    story.append(
+        _callout(
+            "4 Concrete AI-Caught Mistakes That Prove Deep Ownership",
+            "1) **False `partial_window` (`case_63`)**: Initial keyword matching treated `'incomplete port'` as an incomplete export; fixed with phrase-level matching.\n"
+            "2) **Sunk-Spend Subtraction (`v1 -> v2`)**: Early prompts subtracted historical `spend_usd` from `effective_max_spend_usd`, jumping exact sample match from 62.2% to 89.2% once fixed.\n"
+            "3) **`creative_analyzer.py` Cache-Reuse `NameError`**: Independent review + regression test #44 caught `usage_counts` referenced inside the `[cache-reuse]` log path.\n"
+            "4) **Docs vs Ledger Reconciliation**: Pre-submission audit reconciled `code/README.md` (`config.py` defaults vs actual `scored_final_v1` Flash models) and explained `80 = 77 + 3` VLM groups.",
+            styles,
+            tone="warn",
+        )
+    )
+
+    # -----------------------------------------------------------------------
+    # SECTION 9: Practice Drills, Code Walkthroughs & Pre-Interview Checklist
+    # -----------------------------------------------------------------------
+    story.extend(_section_header("9", "Practice Drills, Code Walkthroughs & Pre-Interview Checklist", styles))
+    story.append(Paragraph("9.1 Five 60-Second Rapid-Fire Spoken Drills (Practice Out Loud Before Starting)", styles["H2"]))
+    drill_rows = [
+        [
+            "Drill 1: 60s Pitch",
+            "Summarize the problem, neuro-symbolic architecture, `500/500 PASS`, `681` calls, and `$0.00` spend without looking at notes.",
+            "`<= as_of`, 80 VLM groups, 1-call fast path, `verifier.py` self-repair, 100% Decision PASS.",
+        ],
+        [
+            "Drill 2: Data Traps",
+            "Explain the 4 trickiest dataset bugs without stumbling on table names.",
+            "Multi-date snapshots (`167/76/194`), `stage=='outcome'` vs `'funnel'`, `'incomplete port'`, `None` in `ab_tests`.",
+        ],
+        [
+            "Drill 3: Multimodal",
+            "Trace how a `.jpg` carousel vs a `.mp4` video flows from disk into `output.csv`.",
+            "`\\n`-split base64 vs `files.upload -> ACTIVE -> delete`, `80 = 77 + 3`, `MM:SS–MM:SS[.d]` segment metrics.",
+        ],
+        [
+            "Drill 4: Hardening",
+            "Tell the `489/500 -> 500/500` story and why you refused to edit `output.csv` manually.",
+            "11 `WARN`s (8 `arm_01`/`arm_02`, 2 `primary.status`, 1 empty refs), tightened `verifier.py`, deleted 11 checkpoints, 3 repairs.",
+        ],
+        [
+            "Drill 5: FinOps",
+            "Explain `QuotaLimiter`, `thinking_level`, and why `case_457` didn't crash the run.",
+            "60s sliding-window `0.9` cap, jittered backoff, `500 RPD` hit on `3.5-flash-lite` -> seamless fallback to `3.1-flash-lite`.",
+        ],
+    ]
+    story.append(
+        _styled_table(
+            ["Practice Drill", "Prompt to Answer Aloud (60s Timer)", "Must-Hit Technical Anchors"],
+            drill_rows,
+            [1.15 * inch, 3.05 * inch, 2.90 * inch],
+            styles,
+        )
+    )
+    story.append(Spacer(1, 6))
+
+    story.append(Paragraph("9.2 File-by-File Code Walkthrough Map (If the Interviewer Inspects Your Repo)", styles["H2"]))
+    code_map_rows = [
+        ["`code/src/data_tools.py`", "Point to `?mode=ro`, `get_case_evidence()`, `_classify_outcome_status()`, `_pool_deliveries()`, and `format_ms_range()`."],
+        ["`code/src/creative_analyzer.py` + `media_cache.py`", "Point to `make_media_signature()`, `\\n`-split carousels, `files.upload` `finally: delete()`, and `media_insights.json`."],
+        ["`code/src/agent.py` + `prompts.py`", "Point to `interactions.create`, `PlanOutputSchema`, `build_repair_prompt()`, and `429` fallback chain."],
+        ["`code/src/verifier.py`", "Point to `Fraction` exact comparisons, `_effective_secondary_meets_limit()`, shared caps, and `<= as_of` `source_id` whitelist."],
+        ["`code/src/quota_tracker.py`", "Point to 60s `deque` sliding-window RPM/TPM `QuotaLimiter`, `record_actual_tokens()`, and `run_id`-isolated `UsageLedger`."],
+        ["`code/evaluation/main.py`", "Point to `--mode sample` vs `--mode scored`, `_classify_unknown_source_id()`, and deterministic `evaluation.md` + `usage_report.md`."],
+    ]
+    story.append(
+        _styled_table(
+            ["Module in `code/`", "Exact Functions & Behavior to Cite"],
+            code_map_rows,
+            [2.35 * inch, 4.75 * inch],
+            styles,
+        )
+    )
+    story.append(Spacer(1, 6))
+    story.append(
+        _callout(
+            "Pre-Submission & Camera-On AI Interview Checklist",
+            "1. **Before clicking Final Submit**: Verify `code.zip` (`165,661` B), `output.csv` (`500` rows, `1,531,158` B), and `chat_transcript.zip` (`133,190` B) are all ready.\n"
+            "2. **Timing**: The 30-minute AI Interview opens for **1 hour** immediately after final submission (before `2026-12-13T13:30:00Z` / `07:30 AM` UTC-6). Submit only when your quiet room, mic, and **mandatory camera** are ready.\n"
+            "3. **Delivery Tips**: Keep answers structured (*Problem -> Architecture -> Concrete Evidence/Numbers -> Trade-off*), speak numbers cleanly (`500/500 PASS`, `681 calls`, `8.41M tokens`, `$0.00`, `44 pytest tests`), and never invent metrics outside `evaluation.md` or `usage_report.md`.",
+            styles,
+            tone="info",
+        )
+    )
 
     out_pdf_path.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(
