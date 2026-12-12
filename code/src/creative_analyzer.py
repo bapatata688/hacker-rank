@@ -743,9 +743,9 @@ def analyze_ads(
                     cache_path=resolved_cache,
                 )
                 print(
-                    f"[creative_analyzer] [{vlm_calls}/{len(pending_groups)}] "
+                    f"[creative_analyzer] [cache-reuse] "
                     f"{rep['ad_id']} ({media_meta['media_type']}) "
-                    f"tokens={usage_counts.get('total_tokens', 0)}",
+                    f"source={source_ad_id} group_size={len(grp)}",
                     file=sys.stderr,
                     flush=True,
                 )

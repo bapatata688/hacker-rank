@@ -724,7 +724,7 @@ def build_pdf(
     # -----------------------------------------------------------------------
     # SECTION 1: Executive Overview & Challenge Framing
     # -----------------------------------------------------------------------
-    story.extend(_section_header("1", "Executive Overview &amp; Challenge Framing", styles))
+    story.extend(_section_header("1", "Executive Overview & Challenge Framing", styles))
     story.append(
         Paragraph(
             _md_inline(
@@ -773,7 +773,7 @@ def build_pdf(
     ]
     story.append(
         _styled_table(
-            ["Dimension", "Contract &amp; Operational Semantics"],
+            ["Dimension", "Contract & Operational Semantics"],
             sec1_rows,
             [2.05 * inch, 5.05 * inch],
             styles,
@@ -796,7 +796,7 @@ def build_pdf(
     # -----------------------------------------------------------------------
     # SECTION 2: System Architecture & Tool Design
     # -----------------------------------------------------------------------
-    story.extend(_section_header("2", "System Architecture &amp; Tool Design", styles))
+    story.extend(_section_header("2", "System Architecture & Tool Design", styles))
     story.append(
         Paragraph(
             _md_inline(
@@ -885,20 +885,20 @@ def build_pdf(
             "`status='pending'` (`value=None`) and **never coerces `None` to `0`**, emitting `settled_subset_summary` separately.",
         ],
         [
-            "Sunk Spend vs `effective_max_spend_usd`\n(`case_scopes` &amp; `ad_limits`)",
+            "Sunk Spend vs `effective_max_spend_usd`\n(`case_scopes` & `ad_limits`)",
             "Historical `spend_usd` in `delivery_report` is **sunk** and used only to compute historical ratios (`cost_per_outcome`, `net_value`). "
             "`effective_max_spend_usd = min(scope.max_spend_usd, active ad_limit.max_spend_usd)` is the **maximum NEW allocation available today**. "
             "Fixing the prompt to forbid `effective_max_spend_usd - spend_usd` eliminated systematic under-allocation.",
         ],
         [
-            "Explicit Citations &amp; Peer Scopes\n(57 scored questions + 45 NULL scopes)",
+            "Explicit Citations & Peer Scopes\n(57 scored questions + 45 NULL scopes)",
             "57 scored questions cite specific `delivery_XXXX` IDs outside `case_scopes`, and 45 `case_scopes` rows have `case_id IS NULL` (peer/archive). "
             "`get_case_evidence()` regex-extracts `delivery_\\d+` mentions and fetches same-campaign `peer` deliveries (`<= as_of`) as `referenced_deliveries`.",
         ],
     ]
     story.append(
         _styled_table(
-            ["Discovery / Edge Case", "Root Cause &amp; Implemented Engineering Fix"],
+            ["Discovery / Edge Case", "Root Cause & Implemented Engineering Fix"],
             discoveries,
             [2.1 * inch, 5.0 * inch],
             styles,
@@ -908,7 +908,7 @@ def build_pdf(
     # -----------------------------------------------------------------------
     # SECTION 3: Multimodal Creative Analysis & Caching Strategy
     # -----------------------------------------------------------------------
-    story.extend(_section_header("3", "Multimodal Creative Analysis &amp; Caching Strategy", styles))
+    story.extend(_section_header("3", "Multimodal Creative Analysis & Caching Strategy", styles))
     story.append(
         Paragraph(
             _md_inline(
@@ -923,7 +923,7 @@ def build_pdf(
     )
     story.append(
         _bullet(
-            "**Images &amp; Multi-Slide Carousels (`.jpg`)**: Encoded as inline base64 image parts inside `client.interactions.create` "
+            "**Images & Multi-Slide Carousels (`.jpg`)**: Encoded as inline base64 image parts inside `client.interactions.create` "
             "(with explicit slide labels `Slide 1 of N`, `Slide 2 of N` for the 6 carousel ads) so the VLM inspects every slide in order.",
             styles,
         )
@@ -938,9 +938,9 @@ def build_pdf(
     )
     story.append(
         _bullet(
-            "**Strict Grounding &amp; `video_segment_metrics` Alignment**: `MediaInsightSchema` separates `visual_summary`, `on_screen_text` "
+            "**Strict Grounding & `video_segment_metrics` Alignment**: `MediaInsightSchema` separates `visual_summary`, `on_screen_text` "
             "(strictly prohibiting copying `ad_copy` metadata unless visibly rendered in frames), chronological `video_scenes` (`MM:SS` start/end "
-            "with `cta_visible` &amp; `product_demo_visible`), `creative_tags`, and `notable_compliance_or_offer_cues` (e.g., parlour signage, "
+            "with `cta_visible` & `product_demo_visible`), `creative_tags`, and `notable_compliance_or_offer_cues` (e.g., parlour signage, "
             "1-cup vs 2-cup framing, code/workflow UI). `data_tools.py` formats `video_segment_metrics` millisecond bounds via `format_ms_range()` "
             "into `MM:SS–MM:SS` or `MM:SS–MM:SS.d` alongside `retention_pct` and `cta_clicks_per_100_playbacks` so creative recommendations cite exact "
             "single timestamp ranges.",
@@ -949,7 +949,7 @@ def build_pdf(
     )
     story.append(
         _bullet(
-            "**VLM Model Choice &amp; Persistent Cache**: Pre-analysis runs once via `gemini-3.8-flash` (with `gemini-3.5-flash-lite` available for "
+            "**VLM Model Choice & Persistent Cache**: Pre-analysis runs once via `gemini-3.8-flash` (with `gemini-3.5-flash-lite` available for "
             "fast fallback) and persists atomically to `code/cache/media_insights.json` keyed by `by_ad_id`, `by_signature`, and `by_media_signature`. "
             "All 500 inference calls reuse this cache at **0 extra VLM tokens**.",
             styles,
@@ -959,7 +959,7 @@ def build_pdf(
     # -----------------------------------------------------------------------
     # SECTION 4: Gemini Free-Tier Engineering & Quota Optimization
     # -----------------------------------------------------------------------
-    story.extend(_section_header("4", "Gemini Free-Tier Engineering &amp; Quota Optimization", styles))
+    story.extend(_section_header("4", "Gemini Free-Tier Engineering & Quota Optimization", styles))
     story.append(
         Paragraph(
             _md_inline(
@@ -983,7 +983,7 @@ def build_pdf(
     )
     story.append(
         _bullet(
-            "**Thread-Safe `QuotaLimiter` &amp; Resilience (`quota_tracker.py`)**: Enforces a per-model 60-second sliding-window deque for both "
+            "**Thread-Safe `QuotaLimiter` & Resilience (`quota_tracker.py`)**: Enforces a per-model 60-second sliding-window deque for both "
             "**RPM and TPM** with a **`0.9` safety margin**, reserving estimated tokens pre-call and adjusting via `record_actual_tokens()` post-call. "
             "`call_with_retry()` applies exponential backoff (`2s -> 4s -> 8s -> 16s -> 32s -> 64s`) with `0–35%` random jitter on `429 RESOURCE_EXHAUSTED`, "
             "`5xx`, and transient network timeouts. Per-thread `genai.Client` instances use a **120-second HTTP timeout** (`http_options={\"timeout\": 120000}`).",
@@ -992,7 +992,7 @@ def build_pdf(
     )
     story.append(
         _bullet(
-            "**Model Fallback Chain &amp; Atomic Checkpointing**: `agent.py` cascades `gemini-4-hydrogen` (10 RPM / 250K TPM / 250 RPD) -> "
+            "**Model Fallback Chain & Atomic Checkpointing**: `agent.py` cascades `gemini-4-hydrogen` (10 RPM / 250K TPM / 250 RPD) -> "
             "`gemini-3.8-flash` (15 RPM / 250K TPM / 500 RPD) -> `gemini-3.5-flash-lite` (30 RPM / 500K TPM / 1,000 RPD) on persistent quota "
             "exhaustion, while `main.py` checkpoints every `verifier_ok == True` plan atomically (`os.replace`) per `case_id` so interrupted runs "
             "resume with zero duplicate API spend.",
@@ -1087,7 +1087,7 @@ def build_pdf(
     # -----------------------------------------------------------------------
     # SECTION 5: Deterministic Self-Repair Loop & Evaluation Methodology
     # -----------------------------------------------------------------------
-    story.extend(_section_header("5", "Deterministic Self-Repair Loop &amp; Evaluation Methodology", styles))
+    story.extend(_section_header("5", "Deterministic Self-Repair Loop & Evaluation Methodology", styles))
     story.append(
         Paragraph(
             _md_inline(
@@ -1120,7 +1120,7 @@ def build_pdf(
             "23 / 37 (62.16%)",
             "26 / 37 (70.27%)",
             "23 / 37 (62.16%)",
-            "Identified sunk-spend subtraction bug &amp; creative restraint gaps.",
+            "Identified sunk-spend subtraction bug & creative restraint gaps.",
         ],
         [
             "v2 Prompt + Schema Fix (`sample_eval_v2.json`)",
@@ -1128,7 +1128,7 @@ def build_pdf(
             "33 / 37 (89.19%)",
             "35 / 37 (94.59%)",
             "34 / 37 (91.89%)",
-            "100% comparison presence &amp; feasibility parity; 97.3% `meets_limit` &amp; scope match.",
+            "100% comparison presence & feasibility parity; 97.3% `meets_limit` & scope match.",
         ],
         [
             "Final Hardening (`high` + Sunk-Spend Fix)",
@@ -1136,7 +1136,7 @@ def build_pdf(
             "Resolved sunk-spend cap rule",
             "Explicit `effective_max_spend_usd`",
             "`stage=='outcome'` + `partial_window` fix",
-            "Eliminated under-allocation on capped placements &amp; `'incomplete port'` false positives.",
+            "Eliminated under-allocation on capped placements & `'incomplete port'` false positives.",
         ],
     ]
     story.append(
@@ -1189,7 +1189,7 @@ def build_pdf(
         else:
             story.append(
                 _callout(
-                    "Zero Critical Failures &amp; Zero Warnings",
+                    "Zero Critical Failures & Zero Warnings",
                     f"All {eval_data['total_cases']} scored cases passed Evidence, Reasoning, and Decision checks cleanly with `header_valid=True` and `line_endings=LF`.",
                     styles,
                     tone="ok",
@@ -1208,7 +1208,7 @@ def build_pdf(
     # -----------------------------------------------------------------------
     # SECTION 6: Key Trade-offs, Failure Modes & Production Hardening
     # -----------------------------------------------------------------------
-    story.extend(_section_header("6", "Key Trade-offs, Failure Modes &amp; Production Hardening", styles))
+    story.extend(_section_header("6", "Key Trade-offs, Failure Modes & Production Hardening", styles))
     tradeoffs = [
         [
             "1-Call Pre-Bundled Evidence\nvs Multi-Turn Tool Loops",
@@ -1229,7 +1229,7 @@ def build_pdf(
             "quantitative truth, eligibility, caps, and budget conservation remain 100% invariant.",
         ],
         [
-            "Free-Tier Throttling &amp;\nPartial-Run Recovery",
+            "Free-Tier Throttling &\nPartial-Run Recovery",
             "Sliding-window `QuotaLimiter` (`0.9` safety factor), exponential backoff + jitter, automatic 3-tier model fallback, and atomic "
             "per-`case_id` JSON checkpoints allow pausing across UTC midnight (`08:00 UTC` Pacific RPD reset) with zero lost work or duplicate spend.",
         ],
@@ -1241,7 +1241,7 @@ def build_pdf(
     ]
     story.append(
         _styled_table(
-            ["Trade-Off / Failure Mode", "Design Choice, Risk &amp; Mitigation"],
+            ["Trade-Off / Failure Mode", "Design Choice, Risk & Mitigation"],
             tradeoffs,
             [2.05 * inch, 5.05 * inch],
             styles,
@@ -1252,50 +1252,50 @@ def build_pdf(
     # SECTION 7: 30-Minute AI Interview Defense Script & 16 Q&As
     # -----------------------------------------------------------------------
     story.append(PageBreak())
-    story.extend(_section_header("7", "30-Minute AI Interview Defense Script &amp; Technical Q&amp;As", styles))
+    story.extend(_section_header("7", "30-Minute AI Interview Defense Script & Technical Q&As", styles))
 
     story.append(Paragraph("7.1 Timed 30-Minute Interview Pacing Script", styles["H2"]))
     script_rows = [
         [
             "00:00 – 03:00\n(3 min)",
-            "Executive Framing &amp; Problem Stakes",
+            "Executive Framing & Problem Stakes",
             "State the 30-campaign, 500-case, 3-objective, strict `as_of` cutoff problem. Highlight the **$0.00 Free-Tier constraint** and "
             "headline audit pass rate + token/cost summary.",
         ],
         [
             "03:00 – 09:00\n(6 min)",
-            "Data Architecture &amp; SQLite Traps",
+            "Data Architecture & SQLite Traps",
             "Walk through `data_tools.py` (`?mode=ro`, zero leakage). Highlight the 5 real traps we uncovered: 167/76/194 multi-date snapshots, "
             "`stage=='outcome'` vs `'funnel'`, `'incomplete port'` vs `'final day is incomplete'`, `ab_tests` `None -> 0` non-coercion, and sunk spend.",
         ],
         [
             "09:00 – 14:00\n(5 min)",
-            "Multimodal Caching &amp; Video Math",
+            "Multimodal Caching & Video Math",
             "Explain deduplicating 221 ads / 88 files (`22.33 MB`) into **80 unique media groups**, inline base64 carousels (`\\n`-split) vs File API "
             "`.mp4` lifecycle (`upload -> ACTIVE -> delete`), and `MM:SS–MM:SS[.d]` alignment with `video_segment_metrics`.",
         ],
         [
             "14:00 – 19:00\n(5 min)",
-            "Gemini Interactions API &amp; Quota Eng.",
+            "Gemini Interactions API & Quota Eng.",
             "Detail `google-genai 3.9.0` `interactions.create`, `response_format` schema, `thinking_level` latency tuning (`403s -> 15.6s`), "
             "`QuotaLimiter` (RPM/TPM 0.9 margin), exponential backoff, and per-case atomic checkpoints.",
         ],
         [
             "19:00 – 24:00\n(5 min)",
-            "Verifier Self-Repair &amp; Evaluation",
+            "Verifier Self-Repair & Evaluation",
             "Explain how `verifier.py` enforces exact `Fraction` boundary checks, `projected` precedence, shared caps, and `<= as_of` `source_id` whitelists "
             "via Gemini self-repair (never hand-patching CSV), plus `v1 (62.2%) -> v2 (89.2%) -> final` sample progression and 500-case audit.",
         ],
         [
             "24:00 – 30:00\n(6 min)",
-            "Deep Dive Q&amp;A &amp; Production Hardening",
+            "Deep Dive Q&A & Production Hardening",
             "Transition to live interviewer questioning: A/B confounding (`case_32`), why this is a true AI agent (not hardcoded rules), "
             "and scaling to 50K requests/day in production.",
         ],
     ]
     story.append(
         _styled_table(
-            ["Time Block", "Segment", "Key Talking Points &amp; Evidence to Cite"],
+            ["Time Block", "Segment", "Key Talking Points & Evidence to Cite"],
             script_rows,
             [1.05 * inch, 1.55 * inch, 4.5 * inch],
             styles,

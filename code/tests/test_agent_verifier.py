@@ -448,6 +448,94 @@ def test_creative_analyzer_mocked_image_carousel_video_and_cleanup(
     assert lifecycle_events == ["upload:clip.mp4", "get:FAILED", "delete:files/vid_1"]
 
 
+def test_creative_analyzer_cache_reuse_updates_by_ad_id_and_by_signature(tmp_path: Path) -> None:
+    """Regression test: by_media_signature cache hit for an uncached ad_id must not raise NameError."""
+    media_dir = tmp_path / "media" / "images"
+    media_dir.mkdir(parents=True)
+    (media_dir / "shared.jpg").write_bytes(b"\xff\xd8\xff\xe0sharedjpg")
+
+    db_path = tmp_path / "ads.sqlite"
+    conn = sqlite3.connect(str(db_path))
+    conn.execute(
+        """
+        CREATE TABLE ads (
+            ad_id TEXT PRIMARY KEY NOT NULL,
+            campaign_id TEXT NOT NULL,
+            ad_copy TEXT,
+            cta TEXT,
+            media_path TEXT NOT NULL DEFAULT '',
+            ad_source TEXT NOT NULL,
+            brand TEXT NOT NULL
+        )
+        """
+    )
+    conn.execute(
+        "INSERT INTO ads VALUES (?, ?, ?, ?, ?, ?, ?)",
+        ("ad_new", "campaign_01", "New copy", "Shop Now", "media/images/shared.jpg", "campaign", "B1"),
+    )
+    conn.commit()
+    conn.close()
+
+    cache_path = tmp_path / "cache" / "media_insights.json"
+    ledger_path = tmp_path / "traces" / "usage_ledger.jsonl"
+
+    # Seed cache with an older ad sharing the exact same media_signature,
+    # while `ad_new` is NOT yet in `by_ad_id` or `by_signature`.
+    media_cache.save_media_insights(
+        {
+            "ad_seed": {
+                "ad_id": "ad_seed",
+                "source_ad_id": "ad_seed",
+                "media_paths": ["media/images/shared.jpg"],
+                "ad_copy": "Original copy",
+                "cta": "Learn More",
+                "brand": "B1",
+                "model": config.SECONDARY_MODEL,
+                "analyzed_at": "2026-12-12T00:00:00Z",
+                "visual_summary": "Cached product shot.",
+                "on_screen_text": ["20% OFF"],
+                "video_scenes": [],
+                "creative_tags": ["product_shot"],
+                "notable_compliance_or_offer_cues": [],
+            }
+        },
+        cache_path=cache_path,
+    )
+
+    class FailIfCalledClient:
+        def __init__(self) -> None:
+            self.interactions = SimpleNamespace(create=self._fail)
+
+        def _fail(self, **kwargs: Any) -> Any:
+            raise AssertionError("VLM API should not be called on by_media_signature cache hit")
+
+    summary = creative_analyzer.analyze_ads(
+        client=FailIfCalledClient(),
+        model=config.SECONDARY_MODEL,
+        db_path=db_path,
+        dataset_dir=tmp_path,
+        cache_path=cache_path,
+        ledger_path=ledger_path,
+        run_id="cache_reuse_regression",
+        dry_run=False,
+    )
+
+    assert summary["vlm_calls"] == 0
+    assert summary["reused_from_cache"] == 1
+    assert summary["ads_updated"] == 1
+
+    reloaded = media_cache.load_media_cache(cache_path=cache_path)
+    assert "ad_new" in reloaded["by_ad_id"]
+    assert reloaded["by_ad_id"]["ad_new"]["source_ad_id"] == "ad_seed"
+    assert reloaded["by_ad_id"]["ad_new"]["visual_summary"] == "Cached product shot."
+
+    new_content_sig = media_cache.make_content_signature(
+        ["media/images/shared.jpg"], "New copy", "Shop Now", "B1"
+    )
+    assert new_content_sig in reloaded["by_signature"]
+    assert reloaded["by_signature"][new_content_sig]["ad_id"] == "ad_new"
+
+
 # ---------------------------------------------------------------------------
 # M3: prompts.py & verifier.py tests
 # ---------------------------------------------------------------------------
