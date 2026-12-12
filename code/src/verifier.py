@@ -313,8 +313,8 @@ def verify_plan(
             ev_s = ev_cand["secondary"]
             if p_status != "projected":
                 if ev_p["status"] != p_status:
-                    warnings.append(
-                        f"decision_metrics_json[{idx}] ({aid},{sid}) primary.status='{p_status}' vs evidence='{ev_p['status']}'"
+                    errors.append(
+                        f"decision_metrics_json[{idx}] ({aid},{sid}) primary.status='{p_status}' != evidence='{ev_p['status']}' (must match <= as_of evidence status; value=null if pending/unavailable)"
                     )
                 if (
                     ev_p["value"] is not None
@@ -541,8 +541,10 @@ def verify_plan(
 
     # 5. Validate evidence_refs_json
     refs = parsed_arrays["evidence_refs_json"]
-    if not refs:
-        warnings.append("evidence_refs_json is empty")
+    if not refs and valid_source_ids:
+        errors.append(
+            "evidence_refs_json must not be empty when valid <= as_of source IDs exist; cite the key scopes, deliveries, reports, or limits used"
+        )
     for idx, ref in enumerate(refs):
         sid = ref.get("source_id")
         detail = ref.get("detail")
@@ -577,6 +579,21 @@ def verify_plan(
                 )
             else:
                 analyzed_ids_seen.add(comp_id)
+                raw_arms = ab_by_id[comp_id].get("arms")
+                recorded_arms = (
+                    sorted(raw_arms.keys())
+                    if isinstance(raw_arms, Mapping)
+                    else sorted(str(x) for x in (raw_arms or []))
+                )
+                pred_arms = [
+                    str(x) for x in (cmp_obj.get("arms") or []) if isinstance(x, str)
+                ]
+                if recorded_arms and (
+                    not pred_arms or not set(pred_arms).issubset(set(recorded_arms))
+                ):
+                    errors.append(
+                        f"comparisons_json[{idx}] analyzed comparison '{comp_id}' arms {pred_arms} must use exact recorded arm IDs {recorded_arms} (not ad_ids)"
+                    )
             if not isinstance(cmp_obj.get("finding"), str) or not cmp_obj["finding"].strip():
                 errors.append(
                     f"comparisons_json[{idx}] analyzed comparison must have non-empty finding"

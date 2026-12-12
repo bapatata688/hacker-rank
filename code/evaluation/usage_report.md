@@ -1,6 +1,6 @@
 # Token Usage and Cost Analysis
 
-- **Generated (UTC):** `2026-12-12T20:06:00Z`
+- **Generated (UTC):** `2026-12-12T21:17:37Z`
 - **Model Provider:** `Google Gemini AI Studio` (`google-genai` Interactions API)
 - **Pricing Tier:** `Free Tier` (`$0.00` estimated spend)
 - **Target Run ID:** `scored_final_v1`
@@ -11,28 +11,28 @@
 
 | Metric | Total | Average per Request (`total / 500`) |
 | --- | --- | --- |
-| **Model Calls** | 667 | 1.33 |
-| **Input Tokens** | 4,857,556 | 9,715.11 |
-| **Output Tokens** | 827,606 | 1,655.21 |
-| **Thought Tokens** | 2,577,868 | 5,155.74 |
-| **Cached Tokens** | 1,176,932 | 2,353.86 |
-| **Total Tokens** | 8,263,030 | 16,526.06 |
+| **Model Calls** | 681 | 1.36 |
+| **Input Tokens** | 4,976,258 | 9,952.52 |
+| **Output Tokens** | 844,032 | 1,688.06 |
+| **Thought Tokens** | 2,589,610 | 5,179.22 |
+| **Cached Tokens** | 1,199,204 | 2,398.41 |
+| **Total Tokens** | 8,409,900 | 16,819.80 |
 | **Estimated Cost (USD)** | `$0.00` | `$0.0000` |
 
 ## Breakdown by Model
 
 | Provider | Model | Calls | Input Tokens | Output Tokens | Thought Tokens | Cached Tokens | Total Tokens | Latency (ms) | Est. Cost (USD) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Google Gemini AI Studio | `gemini-3.1-flash-lite` | 405 | 2,735,154 | 451,531 | 1,283,148 | 1,090,830 | 4,469,833 | 4,776,864.68 | `$0.00` |
-| Google Gemini AI Studio | `gemini-3.5-flash-lite` | 261 | 2,118,969 | 375,361 | 1,289,806 | 86,102 | 3,784,136 | 6,188,364.32 | `$0.00` |
+| Google Gemini AI Studio | `gemini-3.1-flash-lite` | 415 | 2,814,338 | 462,574 | 1,284,922 | 1,113,102 | 4,561,834 | 4,819,666.77 | `$0.00` |
+| Google Gemini AI Studio | `gemini-3.5-flash-lite` | 265 | 2,158,487 | 380,744 | 1,299,774 | 86,102 | 3,839,005 | 6,229,982.63 | `$0.00` |
 | Google Gemini AI Studio | `gemini-3.6-flash` | 1 | 3,433 | 714 | 4,914 | 0 | 9,061 | 25,536.75 | `$0.00` |
 
 ## Breakdown by Stage
 
 | Stage | Calls | Input Tokens | Output Tokens | Thought Tokens | Cached Tokens | Total Tokens | Est. Cost (USD) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `inference` | 500 | 4,234,757 | 635,238 | 2,098,074 | 821,760 | 6,968,069 | `$0.00` |
-| `repair` | 167 | 622,799 | 192,368 | 479,794 | 355,172 | 1,294,961 | `$0.00` |
+| `inference` | 511 | 4,341,765 | 648,261 | 2,109,192 | 837,108 | 7,099,218 | `$0.00` |
+| `repair` | 170 | 634,493 | 195,771 | 480,418 | 362,096 | 1,310,682 | `$0.00` |
 
 ## Separate Media Pre-Analysis Attribution (`media_preanalysis`)
 

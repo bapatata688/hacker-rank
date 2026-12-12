@@ -1,6 +1,6 @@
 # Evaluation Report — "Are the Campaigns Working?"
 
-- **Generated (UTC):** `2026-12-12T20:06:00Z`
+- **Generated (UTC):** `2026-12-12T21:17:37Z`
 - **Mode:** `scored`
 - **Run ID:** `scored_final_v1`
 - **Input Requests:** `dataset/marketing_requests.csv` (500 expected)
@@ -10,11 +10,11 @@
 
 | Metric | Count | Rate |
 | --- | --- | --- |
-| **Overall PASS** | 489 / 500 | 97.80% |
-| **Overall WARN** | 11 / 500 | 2.20% |
+| **Overall PASS** | 500 / 500 | 100.00% |
+| **Overall WARN** | 0 / 500 | 0.00% |
 | **Overall FAIL** | 0 / 500 | 0.00% |
-| **Evidence PASS** | 499 / 500 | 99.80% |
-| **Reasoning PASS** | 490 / 500 | 98.00% |
+| **Evidence PASS** | 500 / 500 | 100.00% |
+| **Reasoning PASS** | 500 / 500 | 100.00% |
 | **Decision PASS** | 500 / 500 | 100.00% |
 
 ## Per-Case Verdicts (500 cases)
@@ -276,7 +276,7 @@
 | 253 | `case_352` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$144, unalloc=$71.0, refs=8, dm=3). |
 | 254 | `case_353` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$105, unalloc=$35.0, refs=4, dm=3). |
 | 255 | `case_354` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$130, unalloc=$0.0, refs=3, dm=3). |
-| 256 | `case_355` | `PASS` | `WARN` | `PASS` | **WARN** | comparisons_json[0] arms ['ad_139', 'ad_187'] differ from recorded ['arm_01', 'arm_02'] |
+| 256 | `case_355` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$130, unalloc=$0.0, refs=6, dm=2). |
 | 257 | `case_358` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$130, unalloc=$0.0, refs=2, dm=2). |
 | 258 | `case_359` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$150, unalloc=$0.0, refs=5, dm=2). |
 | 259 | `case_360` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$145, unalloc=$0.0, refs=4, dm=2). |
@@ -321,7 +321,7 @@
 | 298 | `case_406` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$72, unalloc=$73.0, refs=3, dm=2). |
 | 299 | `case_407` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$125, unalloc=$0.0, refs=6, dm=3). |
 | 300 | `case_408` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$145, unalloc=$0.0, refs=2, dm=2). |
-| 301 | `case_409` | `PASS` | `WARN` | `PASS` | **WARN** | comparisons_json[0] arms ['ad_212', 'ad_213'] differ from recorded ['arm_01', 'arm_02'] |
+| 301 | `case_409` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$120, unalloc=$0.0, refs=8, dm=2). |
 | 302 | `case_411` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$120, unalloc=$0.0, refs=2, dm=2). |
 | 303 | `case_412` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$130, unalloc=$0.0, refs=3, dm=2). |
 | 304 | `case_413` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$160, unalloc=$0.0, refs=3, dm=3). |
@@ -338,7 +338,7 @@
 | 315 | `case_425` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$130, unalloc=$0.0, refs=3, dm=3). |
 | 316 | `case_426` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$135, unalloc=$46.0, refs=4, dm=3). |
 | 317 | `case_427` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$125, unalloc=$0.0, refs=5, dm=3). |
-| 318 | `case_429` | `WARN` | `PASS` | `PASS` | **WARN** | evidence_refs_json is empty |
+| 318 | `case_429` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$0, unalloc=$140.0, refs=5, dm=2). |
 | 319 | `case_430` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$107, unalloc=$38.0, refs=4, dm=3). |
 | 320 | `case_431` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$140, unalloc=$0.0, refs=3, dm=3). |
 | 321 | `case_432` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$67, unalloc=$68.0, refs=5, dm=2). |
@@ -361,10 +361,10 @@
 | 338 | `case_451` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$125, unalloc=$0.0, refs=4, dm=2). |
 | 339 | `case_452` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$150, unalloc=$0.0, refs=2, dm=3). |
 | 340 | `case_453` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$130, unalloc=$0.0, refs=2, dm=2). |
-| 341 | `case_454` | `PASS` | `WARN` | `PASS` | **WARN** | comparisons_json[0] arms ['ad_214', 'ad_215'] differ from recorded ['arm_01', 'arm_02'] |
+| 341 | `case_454` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$155, unalloc=$0.0, refs=3, dm=2). |
 | 342 | `case_455` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$120, unalloc=$0.0, refs=3, dm=2). |
 | 343 | `case_456` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$160, unalloc=$0.0, refs=3, dm=2). |
-| 344 | `case_457` | `PASS` | `WARN` | `PASS` | **WARN** | comparisons_json[0] arms ['ad_167', 'ad_71'] differ from recorded ['arm_01', 'arm_02'] |
+| 344 | `case_457` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$150, unalloc=$0.0, refs=2, dm=2). |
 | 345 | `case_458` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$125, unalloc=$0.0, refs=2, dm=2). |
 | 346 | `case_459` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$110, unalloc=$30.0, refs=2, dm=4). |
 | 347 | `case_460` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$155, unalloc=$0.0, refs=3, dm=4). |
@@ -383,14 +383,14 @@
 | 360 | `case_473` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$77, unalloc=$78.0, refs=6, dm=2). |
 | 361 | `case_474` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$155, unalloc=$0.0, refs=2, dm=2). |
 | 362 | `case_477` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$116, unalloc=$14.0, refs=6, dm=2). |
-| 363 | `case_479` | `PASS` | `WARN` | `PASS` | **WARN** | comparisons_json[0] arms ['ad_117', 'ad_181'] differ from recorded ['arm_01', 'arm_02'] |
+| 363 | `case_479` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$150, unalloc=$0.0, refs=4, dm=2). |
 | 364 | `case_480` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$135, unalloc=$0.0, refs=4, dm=2). |
 | 365 | `case_481` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$140, unalloc=$0.0, refs=2, dm=2). |
 | 366 | `case_482` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$67, unalloc=$68.0, refs=3, dm=2). |
 | 367 | `case_483` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$145, unalloc=$0.0, refs=3, dm=4). |
 | 368 | `case_484` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$140, unalloc=$0.0, refs=2, dm=4). |
 | 369 | `case_485` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$120, unalloc=$0.0, refs=3, dm=3). |
-| 370 | `case_486` | `PASS` | `WARN` | `PASS` | **WARN** | comparisons_json[0] arms ['ad_165', 'ad_63'] differ from recorded ['arm_01', 'arm_02'] |
+| 370 | `case_486` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$140, unalloc=$0.0, refs=2, dm=2). |
 | 371 | `case_487` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$60, unalloc=$60.0, refs=6, dm=2). |
 | 372 | `case_488` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$155, unalloc=$0.0, refs=4, dm=2). |
 | 373 | `case_490` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$163, unalloc=$41.0, refs=2, dm=3). |
@@ -429,7 +429,7 @@
 | 406 | `case_533` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$150, unalloc=$10.0, refs=3, dm=3). |
 | 407 | `case_534` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$120, unalloc=$0.0, refs=2, dm=3). |
 | 408 | `case_535` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$140, unalloc=$0.0, refs=5, dm=2). |
-| 409 | `case_536` | `PASS` | `WARN` | `PASS` | **WARN** | comparisons_json[0] arms ['ad_204', 'ad_205'] differ from recorded ['arm_01', 'arm_02'] |
+| 409 | `case_536` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$140, unalloc=$0.0, refs=2, dm=3). |
 | 410 | `case_537` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$100, unalloc=$30.0, refs=4, dm=3). |
 | 411 | `case_538` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$135, unalloc=$0.0, refs=2, dm=4). |
 | 412 | `case_539` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$120, unalloc=$0.0, refs=2, dm=2). |
@@ -437,7 +437,7 @@
 | 414 | `case_542` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$140, unalloc=$0.0, refs=2, dm=3). |
 | 415 | `case_543` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$120, unalloc=$0.0, refs=4, dm=2). |
 | 416 | `case_544` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$150, unalloc=$0.0, refs=4, dm=8). |
-| 417 | `case_545` | `PASS` | `WARN` | `PASS` | **WARN** | decision_metrics_json[1] (ad_97,scope_608) primary.status='unavailable' vs ev='pending' |
+| 417 | `case_545` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$65, unalloc=$65.0, refs=3, dm=2). |
 | 418 | `case_546` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$107, unalloc=$38.0, refs=6, dm=3). |
 | 419 | `case_547` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$155, unalloc=$0.0, refs=3, dm=4). |
 | 420 | `case_548` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$145, unalloc=$0.0, refs=6, dm=2). |
@@ -465,7 +465,7 @@
 | 442 | `case_576` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$67, unalloc=$68.0, refs=4, dm=2). |
 | 443 | `case_577` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$125, unalloc=$0.0, refs=4, dm=2). |
 | 444 | `case_578` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$70, unalloc=$70.0, refs=3, dm=2). |
-| 445 | `case_579` | `PASS` | `WARN` | `PASS` | **WARN** | comparisons_json[0] arms ['ad_210', 'ad_211'] differ from recorded ['arm_01', 'arm_02'] |
+| 445 | `case_579` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$140, unalloc=$0.0, refs=2, dm=2). |
 | 446 | `case_580` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$160, unalloc=$0.0, refs=3, dm=2). |
 | 447 | `case_581` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$145, unalloc=$0.0, refs=2, dm=2). |
 | 448 | `case_582` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$150, unalloc=$0.0, refs=3, dm=3). |
@@ -493,7 +493,7 @@
 | 470 | `case_606` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$125, unalloc=$0.0, refs=3, dm=3). |
 | 471 | `case_607` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$155, unalloc=$0.0, refs=5, dm=3). |
 | 472 | `case_608` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$145, unalloc=$0.0, refs=3, dm=4). |
-| 473 | `case_609` | `PASS` | `WARN` | `PASS` | **WARN** | decision_metrics_json[0] (ad_139,scope_646) primary.status='confirmed' vs ev='pending' |
+| 473 | `case_609` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$65, unalloc=$65.0, refs=3, dm=2). |
 | 474 | `case_610` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$155, unalloc=$0.0, refs=4, dm=2). |
 | 475 | `case_611` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$125, unalloc=$0.0, refs=3, dm=6). |
 | 476 | `case_612` | `PASS` | `PASS` | `PASS` | **PASS** | All Evidence/Reasoning/Decision checks passed (alloc=$145, unalloc=$0.0, refs=2, dm=3). |

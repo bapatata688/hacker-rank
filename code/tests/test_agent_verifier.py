@@ -806,6 +806,25 @@ def test_verifier_rejects_all_violation_classes(all_requests: dict[str, dict[str
     ok, errs, _ = verifier.verify_plan(p_shared, ev82)
     assert not ok and any("shared cap" in e for e in errs)
 
+    # 9. Empty evidence_refs_json when valid source IDs exist
+    p_empty_refs = _make_valid_case_01_plan()
+    p_empty_refs["evidence_refs_json"] = []
+    ok, errs, _ = verifier.verify_plan(p_empty_refs, ev01)
+    assert not ok and any("evidence_refs_json must not be empty" in e for e in errs)
+
+    # 10. primary.status mismatch vs <= as_of evidence
+    p_pstatus = _make_valid_case_01_plan()
+    p_pstatus["decision_metrics_json"][0]["primary"]["status"] = "pending"
+    p_pstatus["decision_metrics_json"][0]["primary"]["value"] = None
+    ok, errs, _ = verifier.verify_plan(p_pstatus, ev01)
+    assert not ok and any("primary.status=" in e for e in errs)
+
+    # 11. Analyzed comparison arms using ad_ids instead of recorded arm IDs
+    p_bad_arms = _make_valid_case_01_plan()
+    p_bad_arms["comparisons_json"][0]["arms"] = ["ad_12", "ad_13"]
+    ok, errs, _ = verifier.verify_plan(p_bad_arms, ev01)
+    assert not ok and any("must use exact recorded arm IDs" in e for e in errs)
+
 
 def test_verifier_projected_secondary_overrides_historical_meets_limit(
     all_requests: dict[str, dict[str, Any]],
